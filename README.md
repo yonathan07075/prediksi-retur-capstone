@@ -4,21 +4,19 @@
 
 **Yonathan Girsang** · A12.2023.07075 · Sistem Informasi · BK-DS-07
 
-**[Coba aplikasi di Streamlit](https://prediksi-retur-retur-capstone-yonathan.streamlit.app/)** &nbsp; · &nbsp; **[Buka notebook di Google Colab](https://colab.research.google.com/github/yonathan07075/prediksi-retur-retur-capstone/blob/main/notebooks/Yonathan_Girsang_A12_2023_07075_BK_DS_07_FINALL.ipynb)**
+**[Buka notebook di Google Colab](https://colab.research.google.com/drive/1TeaPSPcc-9DQ3A6OORoT-SgtKPS-uUYz?usp=sharing)** · **[Coba aplikasi di Streamlit](https://prediksi-retur-retur-capstone-yonathan.streamlit.app/)**
 
-[Notebook Capstone](notebooks/Yonathan_Girsang_A12_2023_07075_BK_DS_07_FINALL.ipynb) · [Deployment di Colab (§ 6.3)](https://colab.research.google.com/drive/1Qdsc5G82v6rTUY23SHSL2CuSwwjw-LDP#scrollTo=58c8d27b) · [Panduan Colab](#menjalankan-di-google-colab) · [Hasil sembilan eksperimen](#hasil-sembilan-eksperimen) · [Sumber data](https://www.kaggle.com/datasets/muhaldo/bk-ds-ecommerce-return)
-
-Pusat Retur membantu tim operasional menentukan pesanan yang perlu diperiksa lebih dahulu. Aplikasi Streamlit menggunakan 14 informasi yang diperkirakan tersedia saat pesanan dibuat untuk memprediksi apakah pelanggan akan mengajukan retur. Keputusan menerima atau menolak pengajuan tetap berada di tangan tim yang menangani retur.
+Pusat Retur memprediksi apakah pelanggan akan mengajukan retur berdasarkan 14 informasi yang diperkirakan tersedia saat pesanan dibuat. Tim operasional dapat menggunakan hasilnya untuk menentukan pesanan yang perlu diperiksa lebih dahulu. Keputusan menerima atau menolak retur tetap berada di tangan tim.
 
 ![Dashboard Pusat Retur dengan formulir pesanan di kiri dan hasil prediksi di kanan](assets/dashboard.png)
 
-## Mencoba aplikasi
+[Panduan Colab](#menjalankan-di-google-colab) · [Hasil sembilan eksperimen](#hasil-sembilan-eksperimen) · [Sumber data](https://www.kaggle.com/datasets/muhaldo/bk-ds-ecommerce-return)
 
-Buka [Pusat Retur di Streamlit](https://prediksi-retur-retur-capstone-yonathan.streamlit.app/) untuk mencoba prediksi tanpa instalasi.
+## Mencoba aplikasi
 
 1. Buka **Prediksi → Data contoh → Contoh 11%**. Model memprediksi pelanggan akan mengajukan retur.
 2. Klik **Bandingkan skenario**. Di menu **Simulasi**, pilih **Kenaikan nilai (%)** dan geser nilai B ke 30%. Dengan isian contoh lainnya tetap, prediksi berubah menjadi tidak mengajukan retur.
-3. Pilih **Simpan skenario B**. Buka **Riwayat** untuk menyaring atau mengunduh hasil dalam format CSV sebelum sesi berakhir.
+3. Pilih **Simpan skenario B**, lalu buka **Riwayat** untuk menyaring atau mengunduh hasil dalam format CSV sebelum sesi berakhir.
 4. Buka **Evaluasi model** untuk membandingkan accuracy, precision, recall, dan F1-score ketiga model setelah tuning.
 
 Skor 0–1 menunjukkan kecenderungan model. Pada contoh 11%, skor model sebesar 0,634. Saat kenaikan nilai diubah menjadi 30%, skor turun menjadi 0,310. Skor ini belum dikalibrasi sebagai probabilitas retur. Perubahan skor dalam simulasi juga tidak membuktikan hubungan sebab akibat.
@@ -32,7 +30,7 @@ Skor 0–1 menunjukkan kecenderungan model. Pada contoh 11%, skor model sebesar 
 | 3. Modeling dengan Preprocessing | Pemilihan 14 fitur, pembersihan data, dan penyeimbangan kelas pada data latih. |
 | 4. Hyperparameter Tuning | Pencarian parameter dengan GridSearchCV dan validasi silang terstratifikasi lima lipatan. |
 | 5. Perbandingan dan analisis model | Perbandingan sembilan eksperimen, alasan pemilihan model, dan interpretasi fitur. |
-| 6. Deployment | Penyimpanan pipeline beserta preprocessing, dua contoh prediksi, pengujian lokal, dependensi, dan deployment ke Streamlit Cloud. |
+| 6. Prediksi dengan model terpilih | Penyimpanan pipeline dan perbandingan dua contoh pesanan dengan hasil di Streamlit. |
 
 ## Data dan metode
 
@@ -68,13 +66,13 @@ Random Forest mendeteksi **673 dari 958 pengajuan** dan melewatkan 285 pengajuan
 
 ## Menjalankan di Google Colab
 
-1. Siapkan `BK_DS_Ecommerce_Return.csv` sesuai [petunjuk dataset](data/SUMBER.md).
-2. [Buka notebook dari repositori di Colab](https://colab.research.google.com/github/yonathan07075/prediksi-retur-retur-capstone/blob/main/notebooks/Yonathan_Girsang_A12_2023_07075_BK_DS_07_FINALL.ipynb). Jika tautan tidak terbuka, unduh [notebook Capstone](notebooks/Yonathan_Girsang_A12_2023_07075_BK_DS_07_FINALL.ipynb) dan pilih **File → Upload notebook** di [Google Colab](https://colab.research.google.com/).
+1. Buka [notebook Capstone di Google Colab](https://colab.research.google.com/drive/1TeaPSPcc-9DQ3A6OORoT-SgtKPS-uUYz?usp=sharing).
+2. Siapkan `BK_DS_Ecommerce_Return.csv` sesuai [petunjuk dataset](data/SUMBER.md).
 3. Jalankan sel dependensi. Jika ada pustaka yang diperbarui, mulai ulang sesi sebelum melanjutkan.
-4. Jalankan seluruh sel secara berurutan dan pilih CSV saat diminta. CSV adalah satu-satunya berkas masukan untuk analisis.
-5. Lihat hasil sembilan eksperimen pada bagian 5.1. Pada bagian 6.3, bandingkan hasil kedua contoh pesanan dengan menu **Prediksi → Data contoh** di Streamlit.
+4. Jalankan semua sel secara berurutan dan pilih berkas CSV saat diminta. Hanya berkas CSV yang diperlukan.
+5. Lihat perbandingan sembilan eksperimen pada bagian 5.1. Pada bagian 6.3, cocokkan hasil dua contoh pesanan dengan menu **Prediksi → Data contoh** di Streamlit.
 
-[Tautan Colab di Google Drive](https://colab.research.google.com/drive/1Qdsc5G82v6rTUY23SHSL2CuSwwjw-LDP?usp=sharing) juga tersedia. Untuk menjalankan versi yang sama dengan repositori, gunakan tautan pada langkah 2.
+Salinan notebook juga tersedia [di repositori ini](notebooks/Yonathan_Girsang_A12_2023_07075_BK_DS_07_FINALL.ipynb).
 
 ## Struktur repositori
 
@@ -93,34 +91,22 @@ Random Forest mendeteksi **673 dari 958 pengajuan** dan melewatkan 285 pengajuan
 | [requirements-train.txt](requirements-train.txt) | Dependensi aplikasi dan analisis notebook |
 | [.gitignore](.gitignore) | Pengecualian data lokal, rahasia, dan hasil pelatihan ulang |
 
-## Menjalankan aplikasi
+## Menjalankan aplikasi secara lokal
 
-Gunakan Python 3.12 dan jalankan perintah berikut dari folder utama proyek.
+Gunakan Python 3.12 dan jalankan perintah berikut dari folder utama proyek. Model terlatih sudah tersedia sehingga aplikasi dapat digunakan tanpa CSV pelatihan.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Untuk Streamlit Community Cloud, pilih cabang yang memuat proyek ini, gunakan Python 3.12 dan tetapkan `app.py` di direktori utama sebagai berkas aplikasi. Model dan gambar tersedia di repositori. Data pelatihan tidak perlu diunggah ke server.
+## Melatih ulang model
 
-## Mereproduksi hasil
-
-Tahap 6 notebook menyimpan tiga berkas di folder `pusat-retur/` dalam sesi Colab.
-
-| Berkas | Kegunaan |
-|---|---|
-| `model/model_retur.joblib` | Pipeline terlatih untuk memproses 14 fitur dan memprediksi pengajuan retur |
-| `src/preprocessing.py` | Fungsi pembersihan dan pembatasan nilai ekstrem yang dipakai pipeline |
-| `requirements.txt` | Versi pustaka untuk menjalankan aplikasi |
-
-Kode aplikasi sudah tersedia di [app.py](app.py) dan [ui.py](ui.py). Aplikasi memakai model yang disertakan dalam repositori. Menjalankan notebook di Colab tidak mengubah model yang sedang digunakan Streamlit.
-
-Untuk melatih ulang konfigurasi Random Forest terpilih tanpa menjalankan pencarian parameter, gunakan perintah berikut.
+Untuk melatih ulang Random Forest dengan parameter terpilih, simpan CSV sesuai [petunjuk dataset](data/SUMBER.md), lalu jalankan perintah berikut.
 
 ```bash
 python -m pip install -r requirements-train.txt
 python src/train.py
 ```
 
-Skrip menyimpan hasil ke `outputs/model_retur.joblib`. Aplikasi tetap membaca `model/model_retur.joblib`. Angka di halaman Evaluasi model merujuk pada pengujian dalam notebook Capstone.
+Skrip menyimpan hasil ke `outputs/model_retur.joblib`. Aplikasi tetap membaca `model/model_retur.joblib`. Metrik di halaman **Evaluasi model** mengacu pada pengujian dalam notebook Capstone.
